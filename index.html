@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1360">
+<title>Sizerun | Fashion Stock Dashboard</title>
+<meta name="description" content="Which size runs out first? Sizerun is a fashion stock dashboard by Ahasanul Karim Khan.">
+<meta property="og:title" content="Sizerun | Fashion Stock Dashboard">
+<meta property="og:description" content="Which size runs out first?">
+<meta property="og:image" content="https://ahasanulkarimkhan-uiux.github.io/sizerun-fashion-stock-dashboard/assets/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141519'/%3E%3Cpath d='M9 22V14M16 22V9M23 22v-5' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+:root{--font:"Host Grotesk",system-ui,sans-serif;--ink:#17131a;--muted:#5b545f;--bg:#fff;--panel:#fff;--line:#e5e2e7;--fill:#f2f1f3;--accent:#5a2153;--soft:#efe6ee}
+.app{height:100vh;min-height:760px;display:grid;grid-template-columns:184px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 10px 14px;min-height:0;overflow:hidden}
+.logo{font-size:22px;font-weight:700;letter-spacing:-.02em;padding:0 8px 16px;display:flex;align-items:center;gap:8px}
+aside a,aside .fig{display:flex;justify-content:space-between;padding:6px 10px;border-radius:7px;line-height:20px}
+aside a span,aside .fig span{color:var(--muted);font-size:12px}
+aside a.sub{padding-left:22px;font-size:12.5px;color:var(--muted)}
+aside a[aria-current]{background:var(--accent);color:#fff;font-weight:600}
+aside a[aria-current] span{color:#fff}
+.store{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px 0;font-weight:600;line-height:1.35}
+.store span{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+main{display:flex;flex-direction:column;gap:10px;padding:0 14px 12px;min-width:0;min-height:0}
+.top{display:flex;align-items:center;gap:14px;height:54px;flex:none;white-space:nowrap}
+h1{font-size:22px;letter-spacing:-.01em}
+.top .end{margin-left:auto;display:flex;gap:8px}
+.btn{border-radius:8px;padding:7px 14px;font-weight:600;background:var(--fill);text-align:center;white-space:nowrap}
+.btn.main{background:var(--ink);color:#fff}
+.panel{border:1px solid var(--line);border-radius:10px;min-width:0;min-height:0}
+h2{font-size:14.5px}
+.note{font-size:12px;color:var(--muted)}
+.row1{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:10px;flex:none;height:150px}
+.rev{display:grid;grid-template-columns:176px minmax(0,1fr);gap:18px;padding:11px 16px}
+.rev strong{display:block;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.sold{padding:11px 16px}
+.share{display:flex;gap:2px;height:12px;margin:6px 0 5px}.share i{display:block;border-radius:3px}
+.sold ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:1px 18px;font-size:12px}
+.sold li{display:flex;gap:6px;align-items:center;white-space:nowrap}.sold li b{margin-left:auto}
+.sold li i{width:8px;height:8px;border-radius:2px;flex:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:10px;flex:1;min-height:0}
+.stock{display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;gap:20px;padding:0 16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tabs button{padding:8px 0;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed="true"]{color:var(--ink);font-weight:700;border-color:var(--ink)}
+.tabs .note{margin-left:auto;align-self:center}
+.bulk{display:flex;gap:8px;align-items:center;padding:6px 16px;background:var(--soft)}
+.bulk b{margin-right:auto}.bulk button{background:#fff;border-radius:6px;padding:3px 10px;font-weight:600;font-size:12px}.bulk button.main{background:var(--accent);color:#fff}
+.tw{flex:1;min-height:0;overflow:hidden}
+.stock table{table-layout:fixed;height:100%}
+.stock th,.stock td{padding:0 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.stock th{height:26px}
+.stock tr>*:first-child{width:36px;padding-left:16px}
+.stock tr>*:nth-child(3){width:216px}
+.stock tr>*:nth-child(4){width:92px}.stock tr>*:nth-child(5){width:56px}.stock tr>*:nth-child(6){width:66px;padding-right:16px}
+.stock input{width:15px;height:15px;accent-color:var(--accent)}
+.prod{display:flex;gap:10px;align-items:center;line-height:1.3;min-width:0}
+.prod img{width:32px;height:38px;object-fit:cover;border-radius:5px;flex:none}
+.prod b{display:block;font-weight:600}.prod span{font-size:12px;color:var(--muted)}
+.sizes{display:grid;grid-template-columns:repeat(5,36px);gap:4px;text-align:center}
+.sizes i{font-style:normal;border-radius:6px;background:var(--fill);height:26px;line-height:26px}
+.sizes i.out{background:var(--accent);color:#fff;font-weight:700}
+.sizes i.low{background:#fff;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);font-weight:700}
+.sizes.head{height:auto;font-size:12px}
+.one{display:block;width:196px;text-align:center;border-radius:6px;background:var(--fill);height:26px;line-height:26px;font-size:12px}
+.one.low{background:#fff;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);font-weight:700}
+.st{display:block;height:5px;border-radius:3px;background:var(--fill);overflow:hidden}.st i{display:block;height:100%;background:var(--ink)}
+.restock{display:flex;flex-direction:column;padding:12px 14px;gap:8px;overflow:hidden}
+.restock .ph{display:flex;gap:12px}
+.restock .ph img{width:58px;height:74px;object-fit:cover;border-radius:7px;flex:none}
+.restock .ph h2{line-height:1.3}
+.time{display:grid;grid-template-columns:4fr 5fr 1.6fr;gap:3px;font-size:12px}
+.time i{display:block;height:8px;border-radius:3px;background:var(--ink);margin:3px 0}
+.opt{display:grid;grid-template-columns:1fr auto;width:100%;border:1.5px solid var(--line);border-radius:8px;padding:6px 10px;line-height:1.35}
+.opt b{font-weight:600}.opt span{font-size:12px;color:var(--muted)}.opt span:nth-child(2),.opt b:nth-child(4){text-align:right}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+.opt[aria-pressed="true"] span{color:var(--ink)}
+.restock .btn{margin-top:auto}.opt:disabled{opacity:.55;cursor:default}.bulk button:disabled{color:#6f6873;background:#ffffff99;cursor:default}.bulk button.main:disabled{background:#e3d6e1;color:#5b545f}
+.ba{margin-top:20px}.ba th,.ba td{text-align:center;height:46px;border-bottom:1px solid var(--line)}.ba th{height:32px}.ba th:first-child,.ba td:first-child{text-align:left}.ba .ch{color:var(--accent);font-weight:700}.ba small{color:var(--muted);font-size:12px;margin-right:6px}.btn:disabled{background:var(--fill);color:var(--muted);cursor:default}
+.trans{align-items:start;align-content:start;flex:none}.trans .hero img{height:420px;flex:none}
+.ship{flex:none;display:grid;grid-template-columns:232px minmax(0,1fr) 312px;height:94px;overflow:hidden}
+.clock{background:var(--accent);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 16px}
+.clock b{font-size:28px;line-height:1.2}.clock span{font-size:12px}
+.pickups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:10px 16px;align-content:center}
+.pickups b{font-size:19px}.pickups .dots{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.pickups .dots i{width:6px;height:6px;border-radius:2px;background:#d8d4da}.pickups .dots i.on{background:var(--ink)}
+.todo{border-left:1px solid var(--line);padding:7px 14px;list-style:none;display:flex;flex-direction:column;justify-content:center}
+.todo li{display:flex;justify-content:space-between;gap:8px;padding:3px 0;font-size:12.5px}.todo button{font-weight:700;color:var(--accent);font-size:12px}
+/* one dress */
+.dress{display:grid;grid-template-columns:300px minmax(0,1fr) 340px;gap:10px;flex:1;min-height:0}
+.hero{overflow:hidden;display:flex;flex-direction:column}
+.hero img{width:100%;flex:1;min-height:0;object-fit:cover;object-position:top}
+.hero div{padding:12px 16px}
+.matrix{padding:14px 18px;display:flex;flex-direction:column}
+.matrix table{margin-top:8px;text-align:center}
+.matrix th{text-align:center}.matrix th:first-child,.matrix td:first-child{text-align:left}
+.matrix td{padding:9px 0;border-bottom:1px solid var(--line)}
+.matrix .c{display:inline-block;width:52px;line-height:32px;border-radius:7px;background:var(--fill)}
+.matrix .c.out{background:var(--accent);color:#fff;font-weight:700}.matrix .c.low{background:#fff;box-shadow:inset 0 0 0 1.5px var(--accent);color:var(--accent);font-weight:700}
+.matrix .chart{margin-top:10px}
+.side{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.side dl{display:grid;grid-template-columns:1fr auto;gap:5px 10px}.side dt{color:var(--muted)}.side dd{font-weight:600;text-align:right}
+.step{display:flex;align-items:center;gap:10px}.step button:disabled{color:#a9a3ac;cursor:default}.step button{width:30px;height:30px;border-radius:7px;background:var(--fill);text-align:center;font-weight:700}.step b{min-width:34px;text-align:center;font-size:18px}
+.lines{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.line{display:grid;grid-template-columns:60px 1fr auto 1fr;gap:16px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 16px}
+.line .sz{font-size:24px;font-weight:700}
+.line .to{text-align:right}
+@media (min-width:1181px) and (max-height:900px){
+ .row1{height:136px}.rev strong{font-size:26px}
+ .prod img{height:32px;width:28px}.sizes i,.one{height:23px;line-height:23px}
+ .restock{gap:5px;padding:9px 14px}.restock .ph img{height:58px;width:46px}.opt{padding:3px 10px}
+ .ship{height:82px}.clock b{font-size:24px}.pickups{padding:3px 16px}.pickups .dots{margin:2px 0}.todo li{padding:1px 0}
+ .matrix td{padding:5px 0}.line{padding:6px 16px}
+}
+@media (min-width:1181px) and (min-height:1030px) and (max-height:1050px){
+ .ship{margin-left:262px;grid-template-columns:200px minmax(0,1fr) 250px}.pickups{gap:8px;padding:8px 10px}.pickups .dots i{width:4px;height:4px}
+}
+@media (min-width:1181px) and (max-width:1340px){.dress{grid-template-columns:200px minmax(0,1fr) 280px}.line{gap:8px;padding:10px 12px;grid-template-columns:36px 1fr auto 1fr}.row1,.row2{grid-template-columns:minmax(0,1fr) 316px}.stock tr>*:nth-child(4){width:66px}.stock tr>*:nth-child(3){width:206px}.stock tr>*:nth-child(6){width:58px;padding-right:8px}}
+@media (max-width:1180px){
+ .app{height:auto;grid-template-columns:minmax(0,1fr)}aside{border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;padding:8px 14px}aside .logo{padding:0 16px 0 0}aside nav{display:flex;gap:4px}aside a{gap:8px}aside>div:not(.logo){display:none}
+ .top{flex-wrap:wrap;height:auto;padding:12px 0}.row1,.row2,.dress,.ship{grid-template-columns:minmax(0,1fr);height:auto}
+ .stock{height:480px}.hero img{height:420px;flex:none;object-position:center 35%}.matrix .chart{height:220px;flex:none}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="shared/base.js"></script>
+<script>
+const view=params.get('view')||'desk';
+const side=`<aside><div class="logo"><svg width="24" height="20" viewBox="0 0 24 20" aria-hidden="true"><path fill="#5a2153" d="M0 12h3v8H0zM5 8h3v12H5zM10 0h4v20h-4zM16 6h3v14h-3zM21 14h3v6h-3z"/></svg>Sizerun</div>
+<nav aria-label="Main"><a href="?" ${view==='desk'?'aria-current="page"':''}>Trading desk</a><a href="?view=dress" ${view==='dress'?'aria-current="page"':''}>Satin slip dress<span>4 days</span></a><a href="?view=transfer" ${view==='transfer'?'aria-current="page"':''}>Transfers</a></nav>
+<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><div class="fig">Orders open<span>1,904</span></div><div class="fig">Not yet packed<span>93</span></div><div class="fig">Returns due<span>9</span></div><div class="fig">Low on stock<span>6</span></div></div>
+<div class="store">Copenhagen store<span>Open until 20:00</span></div></aside>`;
+const sz=(a,cls)=>`<span class="sizes">${a.map((v,i)=>`<i class="${cls[i]||''}">${v}</i>`).join('')}</span>`;
+const products=[
+ ['dress','Bias satin slip dress','Plum · €120',[4,9,22,31,22],['out','low'],82,4,'7%'],
+ ['turtleneck','Ribbed merino turtleneck','Ink · €90',[2,3,14,19,11],['out','out'],76,5,'4%'],
+ ['trouser','Wide-leg pleated trouser','Stone · €135',[12,5,9,26,18],['','low','low'],71,8,'12%'],
+ ['boot','Leather ankle boot','Burgundy · €195',[0,6,4,13,8],['out','low','out','','low'],69,9,'6%'],
+ ['blazer','Oversized wool blazer','Oat · €240',[9,17,24,21,10],['low'],64,11,'9%'],
+ ['scarf','Cashmere scarf','Sand · €85','One size · 8 left','low',74,13,'1%'],
+ ['bag','Mini shoulder bag','Oxblood · €135','One size · 112 left','',58,16,'2%']];
+/* one order for the dress, seen on the desk and on its own page */
+const OPT=[['Express air freight','Costs €4,940','Arrives Fri 25 Dec · 120 units','Loses €3,960','Send express order · €4,940','Express order sent, arrives 25 Dec',3,'25 Dec'],['Standard order','Costs €4,560','Arrives Wed 30 Dec · 120 units','Loses €14,160','Send standard order · €4,560','Standard order sent, arrives 30 Dec',8,'30 Dec'],['Raise price to €132','Costs nothing','No new stock','Loses about €6,000','Change price · €132','Price is now €132',9,'']];
+let order=mem.get('order',-1);const setOrder=v=>{order=v;mem.set('order',v)};
+const PRICE=order===2?132:120;products[0][2]='Plum · €'+PRICE;
+const root=$('#root');
+if(view==='desk'){
+  root.innerHTML=`<div class="app">${side}<main>
+  <div class="top"><h1>Trading desk</h1><span class="note">Week 52 · holiday shipping closes tomorrow 12:00</span><div class="end"><button class="btn" id="export">Export stock list</button></div></div>
+  <div class="row1">
+   <section class="panel rev"><div><h2>Revenue in December</h2><strong>€84,620</strong><p class="note">106% of plan to date<br>€93.4k forecast, €100k goal</p></div><div class="chart" id="sales" data-label="Daily sales against target"></div></section>
+   <section class="panel sold"><h2>Where it sold</h2><div class="share" aria-hidden="true"><i style="flex:37;background:#17131a"></i><i style="flex:26;background:#4d4552"></i><i style="flex:20;background:#837b88"></i><i style="flex:11;background:#bdb7c0"></i><i style="flex:6;background:#e0dde2"></i></div>
+    <ul>${[['Newsletter','€31.2k','#17131a'],['Search','€22.4k','#4d4552'],['Instagram ads','€16.9k','#837b88'],['Marketplace','€9.1k','#bdb7c0'],['Store','€5.0k','#e0dde2']].map(([n,v,c])=>`<li><i style="background:${c}"></i>${n}<b>${v}</b></li>`).join('')}<li>Ad return<b>3.4×</b></li></ul></section>
+  </div>
+  <div class="row2">
+   <section class="panel stock"><div class="tabs" id="tabs"><button aria-pressed="true" data-v="sell">Selling out 7</button><button aria-pressed="false" data-v="slow">Slow movers 2</button><button aria-pressed="false" data-v="ret">High returns 4</button><span class="note">Sorted by days of cover</span></div>
+    <div class="bulk"><b id="selN"></b><button class="main">Draft purchase order</button><button>Pause ads</button></div>
+    <div class="tw"><table><thead><tr><th></th><th>Product</th><th><span class="sizes head"><span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span></span></th><th>Sell-through</th><th class="num">Cover</th><th class="num">Returns</th></tr></thead>
+    <tbody>${products.map(([img,n,m,s,c,t,cover,r],i)=>`<tr><td><input type="checkbox" aria-label="Select ${n}" ${i===1||i===2?'checked':''}></td><td><div class="prod"><img src="img/${img}.jpg" alt=""><div style="min-width:0"><b class="ell">${n}</b><span>${m}</span></div></div></td><td>${Array.isArray(s)?sz(s,c):`<span class="one ${c}">${s}</span>`}</td><td><span class="st"><i style="width:${t}%"></i></span><span class="note">${t}%</span></td><td class="num">${cover<=4?`<b style="color:var(--accent)">${cover} d</b>`:cover+' d'}</td><td class="num">${r}</td></tr>`).join('')}</tbody></table></div></section>
+   <section class="panel restock"><div class="ph"><img src="img/dress.jpg" alt="Plum bias satin slip dress"><div><h2>Restock the bias satin slip dress</h2><b style="color:var(--accent);font-size:12.5px">Size S runs out tomorrow</b><p class="note">9 left, 8 sold a day. XS, S and M gone by 25 Dec</p></div></div>
+    <div class="time" id="time"></div>
+    <div id="opts" style="display:flex;flex-direction:column;gap:5px">
+     ${OPT.map((o,i)=>`<button class="opt" data-i="${i}"><b>${o[0]}</b><span>${o[1]}</span><span>${o[2]}</span><b>${o[3]}</b></button>`).join('')}
+    </div>
+    <p class="note" id="why"></p>
+    <button class="btn main" id="send"></button></section>
+  </div>
+  <section class="panel ship"><div class="clock"><b>57 min</b><span>until the PostNord pickup at 17:00. 5 still to pack.</span></div>
+   <div class="pickups">${[['17:00','PostNord',7,12],['17:30','DHL',31,31],['18:30','GLS',9,24]].map(([t,c,a,b])=>`<div><b>${t}</b> <span class="note">${c}</span><div class="dots">${Array.from({length:b},(_,i)=>`<i class="${i<a?'on':''}"></i>`).join('')}</div><span class="note">${a} of ${b} packed</span></div>`).join('')}</div>
+   <ul class="todo"><li>4 parcels stuck in Hamburg<button>Chase</button></li><li>3 returns over 48 h<button>Refund €402</button></li><li>2 payments on hold<button>Review</button></li></ul></section>
+  </main></div>`;
+  chart($('#sales'),(svg,W,H)=>{
+    const d=[['Tue 15',10.2,11.5],['Wed 16',11.4,11.5],['Thu 17',16,11.5],['Fri 18',9.6,11.5],['Sat 19',8.4,9.8],['Sun 20',8.6,9.8],['Mon 21',17.6,11.5],['Tue 22',0,11.5],['Wed 23',0,10.6]];
+    const top=20,bot=H-20,y=v=>bot-v/18*(bot-top),step=W/d.length,bw=Math.min(28,step*.45);
+    d.forEach(([l,v,t],i)=>{const x=step*(i+.5);
+      if(v)svg.append(S('rect',{x:x-bw/2,y:y(v),width:bw,height:bot-y(v),rx:4,fill:v>=t?'#5a2153':'#cdc8cf'}));
+      else svg.append(S('rect',{x:x-bw/2,y:y(t),width:bw,height:bot-y(t),rx:4,fill:'none',stroke:'#bdb7c0','stroke-dasharray':'3 3'}));
+      svg.append(S('line',{x1:x-bw/2-4,x2:x+bw/2+4,y1:y(t),y2:y(t),stroke:'#17131a','stroke-width':2}),S('text',{x,y:H-4,'text-anchor':'middle',fill:i===6?'#17131a':'#5b545f','font-weight':i===6?700:400,text:l}));
+      if(i===6||i===2)svg.append(S('text',{x,y:y(v)-6,'text-anchor':'middle',fill:'#17131a','font-weight':700,text:'€'+v+'k'}));});
+    svg.append(S('line',{x1:2,x2:16,y1:8,y2:8,stroke:'#17131a','stroke-width':2}),S('text',{x:22,y:12,fill:'#5b545f',text:'Daily target'}));
+  });
+  const sel=()=>{const n=$$('.stock tbody input:checked').length;$('#selN').textContent=n?n+(n===1?' product':' products')+' selected':'Tick products to order or pause ads';$$('.bulk button').forEach(b=>b.disabled=!n)};
+  $('.stock tbody').addEventListener('change',sel);sel();
+  let pick=order<0?0:order;
+  const card=()=>{const o=OPT[pick],on=order>=0;
+    $$('.opt').forEach((x,i)=>{x.setAttribute('aria-pressed',i===pick);x.disabled=on&&i!==pick});
+    $('#time').style.gridTemplateColumns='1.7fr '+(pick===0?3:5)+'fr '+(o[7]?'1.7fr':'0fr');
+    $('#time').innerHTML=`<span>S in stock</span><span style="color:var(--accent);font-weight:700">${o[7]?'S sold out '+o[6]+' days':'S sells slower, then sells out'}</span><span>${o[7]?'Back':''}</span><i></i><i style="background:var(--accent)"></i><i></i><span class="note">Today</span><span class="note">22 Dec</span><span class="note">${o[7]}</span>`;
+    $('#why').textContent=pick===2?'Sales are lost because fewer people buy at €132.':on?'120 units: 18 XS, 50 S, 37 M, 10 L, 5 XL.':'18 XS, 50 S, 37 M, 10 L, 5 XL. Order by 18:00, 1 h 57 left.';
+    $('#send').textContent=on?o[5]+' · Undo':o[4];$('.stock tbody tr .prod span').textContent='Plum · '+(order===2?'€132':'€120')};
+  $('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||order>=0)return;pick=+b.dataset.i;card()});
+  $('#send').onclick=()=>{setOrder(order<0?pick:-1);card()};card();
+  act('#export','Stock list saved');$$('.bulk button').forEach((b,i)=>act(b,()=>{const n=$$('.stock tbody input:checked').length;return i?'Ads paused for '+n:'Order drafted for '+n},'bulk'+i));$$('.todo button').forEach((b,i)=>act(b,['Courier asked','Refunded','In review'][i],'todo'+i));
+  $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.v)return;$$('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const rows=$$('.stock tbody tr');rows.forEach((r,i)=>r.hidden=(b.dataset.v==='slow'&&![4,6].includes(i))||(b.dataset.v==='ret'&&![0,2,3,4].includes(i)))});
+}
+else if(view==='dress'){
+  const S5=['XS','S','M','L','XL'],stores=[['Warehouse',[1,3,14,22,16]],['Copenhagen store',[1,1,4,5,3]],['Aarhus store',[2,5,4,4,3]]],tot=[4,9,22,31,22],day=[3,8,6,3,2];
+  const cls=(v,i)=>v/Math.max(1,day[i]*({0:1,1:1,2:1}[0]))<.5?'out':'';
+  root.innerHTML=`<div class="app">${side}<main>
+  <div class="top"><h1>Bias satin slip dress</h1><span class="note">Plum · €${PRICE} · 88 left across 3 places · 22 sold a day</span><div class="end"><a class="btn main" href="?view=transfer">Move stock</a></div></div>
+  <div class="dress">
+   <section class="panel hero"><img src="img/dress.jpg" alt="Plum bias satin slip dress on a hanger"><div><b>Size S runs out first</b><p class="note">S sells 8 a day. XL sells 2 a day and has 22 in stock.</p></div></section>
+   <section class="panel matrix"><h2>Stock by size and place</h2><table><thead><tr><th>Place</th>${S5.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>
+     ${stores.map(([n,v])=>`<tr><td><b>${n}</b></td>${v.map((x,i)=>`<td><span class="c ${n==='Copenhagen store'&&i<2?'out':''}">${x}</span></td>`).join('')}</tr>`).join('')}
+     <tr><td><b>All places</b></td>${tot.map((x,i)=>`<td><b>${x}</b></td>`).join('')}</tr></tbody></table>
+     <h2 style="margin-top:14px">Days of cover by size</h2><div class="chart" id="cover" data-label="Days of cover by size"></div></section>
+   <section class="panel side"><h2>What to do</h2><dl><dt>Size S gone in Copenhagen</dt><dd>Today</dd><dt>Size S gone everywhere</dt><dd>Tomorrow</dd><dt>XS, S and M gone</dt><dd>25 Dec</dd><dt>Supplier lead time</dt><dd>9 days</dd><dt>Sell-through</dt><dd>82%</dd><dt>Returns</dt><dd>7%</dd></dl>
+     <p class="note" id="next"></p>
+     <a class="btn main" href="?view=transfer" style="margin-top:auto">${mem.get('moved',null)?'See the transfer on its way':'Move 4 size S to Copenhagen'}</a><button class="btn" id="order"></button></section>
+  </div></main></div>`;
+  const say=()=>{$('#order').textContent=order<0?OPT[0][4]:OPT[order][5]+' · Undo';$('#next').textContent=order<0?(mem.get('moved',null)?'Pieces from Aarhus arrive tomorrow at 09:00. Order':'Move 4 small from Aarhus this afternoon, then order')+' 120 units by 18:00.':order===2?'The price is up. No new stock is on the way.':'120 units arrive '+(order?'Wed 30 Dec':'Fri 25 Dec')+'. Size S will be sold out for about '+OPT[order][6]+' days until then.'};
+  $('#order').onclick=()=>{setOrder(order<0?0:-1);say()};say();
+  chart($('#cover'),(svg,W,H)=>{const d=[1.3,1.1,3.7,10.3,11],step=W/5,bot=H-20,y=v=>bot-v/12*(bot-18),bw=Math.min(52,step*.5);
+    d.forEach((v,i)=>{const x=step*(i+.5);svg.append(S('rect',{x:x-bw/2,y:y(v),width:bw,height:bot-y(v),rx:6,fill:v<2?'#5a2153':'#cdc8cf'}),S('text',{x,y:y(v)-6,'text-anchor':'middle',fill:'#17131a','font-weight':700,text:v+' d'}),S('text',{x,y:H-4,'text-anchor':'middle',fill:'#5b545f',text:S5[i]}))});
+  });
+}
+else{
+  const L=[['S',5,1],['XS',2,1]], AA=[2,5,4,4,3], CO=[1,1,4,5,3], S5=['XS','S','M','L','XL'];
+  let q=mem.get('moved',null)||[4,1], gone=!!mem.get('moved',null);
+  root.innerHTML=`<div class="app">${side}<main>
+  <div class="top"><h1>Transfer from Aarhus to Copenhagen</h1><span class="note">Courier leaves 17:30 · arrives tomorrow 09:00</span><div class="end"><button class="btn" id="draft">Save draft</button></div></div>
+  <div class="dress trans">
+   <section class="panel hero"><img src="img/dress.jpg" alt="Plum bias satin slip dress"><div><b>Bias satin slip dress</b><p class="note">Plum · €${PRICE}</p></div></section>
+   <section class="panel matrix"><h2>Pieces to move</h2><div class="lines" id="lines"></div>
+     <h2 style="margin-top:26px">Both stores, before and after</h2><table class="ba" style="margin-top:4px" id="ba"></table><p class="note" style="margin-top:14px">Aarhus keeps at least one of each size on the rail. M, L and XL need no transfer.</p></section>
+   <section class="panel side"><h2>Summary</h2><dl id="sum"></dl><p class="note">At 8 size S a day across all places, the warehouse and Aarhus cannot cover past tomorrow. ${order>=0&&order<2?'New stock is already ordered.':'The restock order still needs to go by 18:00.'}</p><button class="btn main" id="go"></button><span class="sr" id="done" aria-live="polite"></span></section>
+  </div></main></div>`;
+  function draw(){
+    $('#lines').innerHTML=L.map(([s,a,c],i)=>`<div class="line"><span class="sz">${s}</span><span>Aarhus<br><b>${a} → ${a-q[i]}</b></span><span class="step"><button data-i="${i}" data-d="-1" ${gone||q[i]<=0?'disabled':''} aria-label="One fewer ${s}">−</button><b>${q[i]}</b><button data-i="${i}" data-d="1" ${gone||q[i]>=a-1?'disabled':''} aria-label="One more ${s}">+</button></span><span class="to">Copenhagen<br><b>${c} → ${c+q[i]}</b></span></div>`).join('');
+    const d=[q[1],q[0],0,0,0], row=(n,v,k)=>`<tr><td><b>${n}</b></td>${v.map((x,i)=>`<td>${d[i]?`<small>${x} →</small><span class="ch">${x+k*d[i]}</span>`:x}</td>`).join('')}</tr>`;
+    $('#ba').innerHTML=`<thead><tr><th>Store</th>${S5.map(s=>`<th>${s}</th>`).join('')}</tr></thead><tbody>${row('Aarhus',AA,-1)}${row('Copenhagen',CO,1)}</tbody>`;
+    const n=q[0]+q[1], word=n+(n===1?' piece':' pieces');$('#sum').innerHTML=`<dt>Pieces</dt><dd>${n}</dd><dt>Courier cost</dt><dd>${n?'€18':'€0'}</dd><dt>Sales kept, at €${PRICE}</dt><dd>€${n*PRICE}</dd><dt>Status</dt><dd>${gone?'On its way':'Not sent'}</dd>`;
+    $('#go').textContent=gone?'Sent '+word+' · Undo':n?'Send '+word:'Nothing to send';$('#go').disabled=!n;$('#draft').style.visibility=gone?'hidden':'';
+  }
+  $('#lines').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,k=b.dataset.d;q[i]=Math.max(0,Math.min(L[i][1]-1,q[i]+ +k));draw();const n=$('#lines [data-i="'+i+'"][data-d="'+k+'"]');(n.disabled?$('#lines [data-i="'+i+'"]:not(:disabled)'):n).focus()});
+  $('#go').onclick=()=>{gone=!gone;mem.set('moved',gone?q:null);$('#done').textContent=gone?'Transfer sent to the Aarhus team':'Undone';draw()};
+  act('#draft','Draft saved');
+  draw();
+}
+</script>
+</body>
+</html>
